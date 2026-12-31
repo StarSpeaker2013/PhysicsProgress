@@ -1,6 +1,8 @@
 # Physics Progress
 
-Andy 和 Grace 的 UC Scout Physics 第一学期英文打卡页。选择名字，勾选或撤销课程，保存后立即按当前完成项计算百分比（共 9 项，不按周重置）。最近完成日期按洛杉矶时间显示。另一台设备可点击 **Refresh** 或重新进入页面获取最新进度。
+Andy 和 Grace 的 UC Scout Physics 第一学期英文打卡页。展开 Physics Primer 或 9 个 Section，逐项勾选或撤销。简介、视频、例题和 FRQ PDF 共 60 项，每项等权，不按周重置。每组标题显示两人的完成数。最近完成日期按洛杉矶时间显示。另一台设备可点击 **Refresh** 或重新进入页面获取最新进度。
+
+**从旧版升级**：在原表格绑定的脚本中替换 [Code.gs](./Code.gs)，保存并运行 `setup`，然后选择 **部署 → 管理部署 → 编辑 → 新版本 → 部署**。新建的 `Physics Items` 从零开始，原 `Physics Progress` 标签页保留为备份，不导入测试记录。无需更换网址。刷新网页后再开始打卡。
 
 **无登录，名字不是身份验证。** 任何能访问接口的人都能查看、修改两人的记录。请只放课程进度，不要保存隐私信息。网页和接口地址都是公开的，表格本身不需要公开。匿名请求可能耗尽 Apps Script 配额。
 
@@ -8,7 +10,7 @@ Andy 和 Grace 的 UC Scout Physics 第一学期英文打卡页。选择名字�
 
 1. 打开 [Google Sheets](https://sheets.new)，新建专用空白表格，建议在文件设置中选择洛杉矶时区。
 2. 选择 **扩展程序 → Apps 脚本**，用 [Code.gs](./Code.gs) 的全部内容替换默认代码并保存。
-3. 在函数下拉框选 **setup**，点击 **运行**，用表格所有者账号授权。回到表格确认出现 `Physics Progress` 标签页，第一列为 S1–S7、L11、L12，后两列为 Andy、Grace。重复运行 setup 不会覆盖已存记录。
+3. 在函数下拉框选 **setup**，点击 **运行**，用表格所有者账号授权。回到表格确认出现 `Physics Items` 标签页，第一列为 60 个项目编号，后两列为 Andy、Grace。重复运行 setup 不会覆盖已存记录。
 4. 在脚本编辑器选 **部署 → 新建部署 → Web 应用**，执行身份选 **我**，访问权限选 **任何人 (Anyone)**，不是“任何拥有 Google 账号的用户”。若组织禁止匿名访问，需要换用允许此选项的账号。
 5. 部署并复制以 `/exec` 结尾的 Web 应用网址。用无痕窗口打开，应看到包含 Andy 和 Grace 的 JSON，而不是登录页、错误或编辑器。不要使用 `/dev`。
 
@@ -16,7 +18,7 @@ Andy 和 Grace 的 UC Scout Physics 第一学期英文打卡页。选择名字�
 
 1. [app.js](./app.js) 已配置当前表格的公开接口。若另建部署或复制项目，请将开头的 `endpoint` 替换为自己的完整 `/exec` 网址，否则会读写原表格。不需要 API Key 或 GitHub Secrets。
 2. 将项目推送到 GitHub 的 `main` 分支。在仓库 **Settings → Pages → Deploy from a branch** 选择 `main` 和 `/(root)`，保存。无需构建。打开 Pages 显示的网址。
-3. 在两个浏览器中分别选 Andy 和 Grace。Andy 勾选第一项，等到 **Saved**，确认显示 1/9、11%；Grace 点击 **Refresh** 应看到 Andy 的勾选，自己的进度不变。再测试撤销和重新加载。未配置网址或保存未确认时页面禁止继续编辑，修复后刷新核实。
+3. 在两个浏览器中分别选 Andy 和 Grace。Andy 勾选第一项，等到 **Saved**，确认总进度显示 1/60、2%，Primer 显示 1/9；Grace 点击 **Refresh** 应看到 Andy 的勾选，自己的进度不变。再测试撤销和重新加载。未配置网址或保存未确认时页面禁止继续编辑，修复后刷新核实。
 
 ## 更新和恢复
 

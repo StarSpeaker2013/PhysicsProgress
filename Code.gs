@@ -1,6 +1,17 @@
-const ids = ["S1", "S2", "S3", "S4", "S5", "S6", "S7", "L11", "L12"];
+const ids = [
+  "Overview", "Notes", "V0001", "V0002", "V0003", "V0004", "V0005", "V0006", "V0007",
+  "V0101", "V0102", "E0102", "V0103", "E0103", "V0104", "E0104",
+  "V0201", "E0201", "V0202", "V0203", "E0203", "V0204", "E0204", "V0205", "E0205", "PDF02", "V0206",
+  "V0301", "V0302", "V0303", "V0304", "E0304",
+  "V0401", "V0402", "V0403", "E0403", "PDF04", "V0404",
+  "V0501", "E0501", "V0502", "E0502",
+  "V0601", "V0602", "E0602",
+  "V0701", "E0701", "V0702", "PDF07", "V0703",
+  "V0801", "E0801", "V0802", "E0802",
+  "V0901", "V0902", "V0903", "E0903", "PDF09", "V0904"
+];
 const names = ["Andy", "Grace"];
-const tab = "Physics Progress";
+const tab = "Physics Items";
 
 // Run once from the spreadsheet's script editor, not from a web request.
 function setup() {
@@ -31,8 +42,16 @@ function readProgress(sheet) {
       const row = rows[index + 1];
       if (row[0] !== id) throw new Error("Unexpected course order");
       const value = row[column + 1];
-      if (value !== "" && !(value instanceof Date)) throw new Error("Invalid completion date");
-      result[name][id] = value === "" ? null : value.getTime();
+      if (value === "") {
+        result[name][id] = null;
+        return;
+      }
+      // Sheets dates can come from a different JavaScript context.
+      const time = typeof value.getTime === "function" ? value.getTime() : NaN;
+      if (!Number.isSafeInteger(time) || time <= 0) {
+        throw new Error(`Invalid completion date: ${name} ${id} (${typeof value})`);
+      }
+      result[name][id] = time;
     });
   });
   return result;

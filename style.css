@@ -25,7 +25,6 @@ main { padding: 36px 0 70px; }
 }
 h1 { margin: 10px 0; font-size: clamp(28px, 5vw, 44px); letter-spacing: -.045em; }
 h2 { margin-top: 36px; font-size: 21px; }
-h3 { font-size: 17px; margin: 0; }
 p, small, #status { color: #53657e; }
 small { display: block; font-size: 13px; font-weight: 500; }
 button, article, .unit {
@@ -68,8 +67,11 @@ progress { display: block; width: 100%; height: 12px; margin: 8px 0 16px; }
   align-items: center;
   padding: 0 16px 0 22px;
 }
-.heading { background: #e9eef8; padding-block: 16px; }
+.heading { background: #e9eef8; padding-block: 16px; cursor: pointer; }
 .heading span { text-align: center; font-size: 14px; font-weight: 600; }
+.heading .topic { text-align: left; font-size: 17px; padding-left: 22px; position: relative; }
+.topic::before { content: "▸"; position: absolute; left: 0; }
+details[open] .topic::before { content: "▾"; }
 .row + .row { border-top: 1px solid #e9edf6; }
 label { padding: 14px 0; cursor: pointer; }
 input { width: 22px; height: 22px; justify-self: center; }
@@ -84,6 +86,6 @@ input:enabled { cursor: pointer; }
   article { padding: 12px; }
   .score { align-items: start; font-size: 28px; }
   .row { grid-template-columns: 1fr 50px 50px; padding-inline: 12px 4px; font-size: 14px; }
-  h3 { font-size: 15px; }
+  .heading .topic { font-size: 15px; }
   .heading span, small { font-size: 12px; }
 }
