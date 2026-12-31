@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Physics Progress · UC Scout</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <span class="brand"><span aria-hidden="true">⚛</span> Physics Progress</span>
+    <button id="switch" hidden>Switch person</button>
+  </header>
+  <main>
+    <div class="course">UC Scout &nbsp; / &nbsp; Physics &nbsp; / &nbsp; Semester 1</div>
+    <section id="welcome">
+      <h1>Who are you?</h1>
+      <p>Choose your name to update your checklist and compare progress.</p>
+      <div class="pair">
+        <button data-name="Andy"><b>A</b>Andy <span>→</span></button>
+        <button data-name="Grace"><b>G</b>Grace <span>→</span></button>
+      </div>
+      <small>No sign-in. Anyone with access can update either checklist.</small>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="toolbar">
+        <h1>Your progress</h1>
+        <button id="refresh">↻ Refresh</button>
+      </div>
+      <div id="status" role="status"></div>
+      <div id="summary" class="pair"></div>
+      <h2 id="question"></h2>
+      <div id="units"></div>
+    </section>
+    <noscript>Enable JavaScript to load your progress.</noscript>
+  </main>
+</body>
+</html>
