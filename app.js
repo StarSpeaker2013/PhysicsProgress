@@ -1,4 +1,4 @@
-const endpoint = "https://script.google.com/macros/s/AKfycbyAfQS6uq00LMa2PB0AQ63ypGHM6mqS9MWeeyiXhHpnegmetZjmPxEhgkcHQaU0gqbR/exec";
+const endpoint = "https://script.google.com/macros/s/AKfycbxasLzRc9NUwfMCGPnMFRF881rMAI8giPCmqJdHMNT2856ow1KsrzuJ-aJgSnSj8ZiJ/exec";
 
 const course = [
   ["Kinematics", [
